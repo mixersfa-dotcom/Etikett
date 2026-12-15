@@ -3,7 +3,7 @@
 Halbautomatische Etikettiermaschine für Honiggläser, passend zum [Honigabfüller](https://github.com/mixersfa-dotcom/Honigabfueller).
 Sie bringt ein T-förmiges Etikett **mit Gewährverschluss** an: Frontetikett, Steg über den Deckel und runder Deckelteil. Anschließend stempelt sie das MHD mit einem handelsüblichen **automatischen Datumstempel** in das Feld auf dem Deckel.
 
-Status: **Konzept / Rev A** – Stückliste und Schaltplan sind zur Prüfung freigegeben, Mechanik und Firmware folgen.
+Status: **Konzept / Rev A** – Schaltplan und Stückliste Rev B (extern geprüft), Mechanik und Firmware folgen.
 
 ## Eckdaten
 
@@ -71,3 +71,8 @@ Neue Gläser sind mit „!“ markiert, bis sie eingelernt sind. Die Etikettenl�
 4. Windows-App: um ein Gerät „Etikettierer“ erweitern (Update, Glasdaten sichern)
 5. Steuerplatine (KiCad, JLCPCB-Bestückung)
 6. Aufbau, Einlernen mit den echten Stanzungen (stehen noch aus: 250 / 125 / 90 g)
+
+## Hinweise
+
+* Konische Deep-Gläser: Ein gerades Etikett läuft auf einem Kegel spiralig. Die Neigung der Spendekante gleicht nur kleine Abweichungen aus. Für stark konische Gläser braucht es eine bogenförmige Stanzung.
+* Not-Halt (Pilz) und Abdeckungsschalter wirken in Hardware. Die Achsen werden stromlos, die Servospannung wird abgeschaltet.
