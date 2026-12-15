@@ -3,7 +3,7 @@
 Halbautomatische Etikettiermaschine für Honiggläser, passend zum [Honigabfüller](https://github.com/mixersfa-dotcom/Honigabfueller).
 Sie bringt ein T-förmiges Etikett **mit Gewährverschluss** an: Frontetikett, Steg über den Deckel und runder Deckelteil. Anschließend stempelt sie das MHD mit einem handelsüblichen **automatischen Datumstempel** in das Feld auf dem Deckel.
 
-Status: **Konzept / Rev A** – Schaltplan und Stückliste Rev B (extern geprüft), Mechanik und Firmware folgen.
+Status: **Konzept** – Schaltplan und Stückliste Rev B (extern geprüft), Mechanik und Firmware folgen.
 
 ## Eckdaten
 
@@ -33,8 +33,8 @@ Erstes Referenzetikett (500 g, Schwarmgold-Stanzung): Frontteil 105,7 × 42,9 mm
 ```
 
 * **Drehteller und Zentrierung**: Das Glas steht mittig auf einem gummierten Drehteller. Drei Rollen fahren konzentrisch wie eine Irisblende zu und werden von einer Feder geschlossen, ein Servo öffnet sie. Dadurch liegt die Glasmitte immer auf der Drehachse, egal wie groß das Glas ist. Die Rollen sitzen unten, zwischen 3 und 13 mm Höhe, also unter dem Etikett.
-* **Etikettenkopf (Z1)**: Er trägt die Spendekante (mindestens 200 mm hoch, damit Steg und Kreis mit abgelöst werden), den Spaltsensor, die Vorschubwalze und die Andruckbürste. Die Höhe stellt ein Schrittmotor pro Glastyp ein. Zum Glas hin ist der Kopf federnd gelagert: Eine Führungsrolle läuft am Glas mit, sodass jeder Durchmesser ohne Verstellen passt. Ein Servo zieht den Kopf beim Einsetzen des Glases zurück.
-* **Oberer Kopf (Z2)**: Er fährt per Spindel auf Deckelhöhe und trägt:
+* **Etikettenkopf (Z1)**: Er trägt die Spendekante (mindestens 200 mm hoch, damit Steg und Kreis mit abgelöst werden), den Spaltsensor, die Vorschubwalze und die Andruckbürste. Die Höhe stellt ein Schrittmotor mit selbsthemmender Spindel T8×2 pro Glastyp ein. Zum Glas hin ist der Kopf federnd gelagert: Eine Führungsrolle läuft am Glas mit, sodass jeder Durchmesser ohne Verstellen passt. Ein Servo zieht den Kopf beim Einsetzen des Glases zurück.
+* **Oberer Kopf (Z2)**: Er fährt per selbsthemmender Spindel T8×2 auf Deckelhöhe und trägt:
   * eine **Stegführung**: Eine weiche Fahne hält Steg und Kreis senkrecht, solange sie frei stehen.
   * eine **Faltbürste**: Ein Schwenkarm mit Schaumrolle legt den Steg über die Deckelkante und rollt den Kreis auf den Deckel.
   * den **Datumstempel**: Er ist gefedert gelagert, und Z2 drückt ihn mit begrenzter Kraft auf.
@@ -42,9 +42,9 @@ Erstes Referenzetikett (500 g, Schwarmgold-Stanzung): Frontteil 105,7 × 42,9 mm
 
 ## Ablauf eines Glases
 
-1. Das Glas wird eingesetzt. Der Sensor erkennt es, oder der Fußtaster startet. Die Zentrierung schließt, und Z1 und Z2 stehen schon auf der Höhe aus dem Glasmenü.
+1. Das Glas wird eingesetzt. Der Sensor erkennt es, oder der Fußtaster startet. Die Zentrierung schließt, und Z1 steht auf der Etikettenhöhe. Z2 bleibt oben, bis gewickelt ist, sonst stoßen Steg und Kreis gegen den Kopf.
 2. Der Etikettenkopf legt an. Teller und Vorschub laufen synchron: Die Umfangsgeschwindigkeit ergibt sich aus dem Glasdurchmesser im Menü und wird über den Spaltsensor nachgeführt. Das Frontetikett wird angerollt, Steg und Kreis stehen frei nach oben und werden von der Fahne geführt.
-3. Der Teller dreht weiter, bis der Steg genau unter der Faltbürste steht. Die Position ist bekannt, weil die Etikettenlänge per Spaltsensor gelernt wird.
+3. Z2 fährt auf Deckelhöhe. Der Teller dreht weiter, bis der Steg genau unter der Faltbürste steht. Die Position ist bekannt, weil die Etikettenlänge per Spaltsensor gelernt wird.
 4. Die Faltbürste legt den Steg über die Kante und rollt den Kreis auf den Deckel.
 5. Z2 senkt den Stempel ab, stempelt das MHD und fährt wieder hoch.
 6. Der Kopf fährt zurück, die Zentrierung öffnet, und der Zähler läuft hoch. Das Glas kann entnommen werden.
@@ -65,7 +65,7 @@ Neue Gläser sind mit „!“ markiert, bis sie eingelernt sind. Die Etikettenl�
 
 ## Plan
 
-1. **Stückliste und Schaltplan** (Rev A) mit externer Prüfung → `hardware/`
+1. ✅ **Stückliste und Schaltplan** Rev B, extern geprüft → `hardware/`
 2. Mechanikentwurf (CadQuery) mit Kollisionsprüfung, 3D-Druckteile, Edelstahl-Grundplatte
 3. Firmware (ESP32-S3, PlatformIO, LVGL, FreeRTOS): Achsen, Ablauf, Glasmenü, OTA – mit gemeinsamen Teilen aus dem Abfüller
 4. Windows-App: um ein Gerät „Etikettierer“ erweitern (Update, Glasdaten sichern)
