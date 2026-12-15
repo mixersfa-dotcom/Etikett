@@ -60,21 +60,21 @@ Die Preise sind grobe Richtwerte (Stand Dez. 2026, Einzelstück), nur zur Planun
 | Pos | Anz | Teil | Bemerkung | ca. € |
 |---|---|---|---|---|
 | 30 | 1 | Grundplatte Edelstahl 1.4301, 3 mm, ca. 450 × 350 mm, gelasert | | 60 |
-| 31 | 2 | Alu-Profil 2020, 400 mm (Säulen Z1/Z2) + Winkel | | 15 |
-| 32 | 2 | Linearschiene MGN12H, 300 mm | | 30 |
-| 33 | 1 | Trapezspindel **T8×2**, 300 mm + Mutter + Kupplung | Z1, selbsthemmend | 12 |
-| 34 | 1 | Trapezspindel T8×2, 300 mm + Mutter + Kupplung | Z2 | 12 |
+| 31 | 2 | Alu-Profil 2020, 320 mm (Säulen Z1/Z2) + Winkel | | 15 |
+| 32 | 2 | Linearschiene MGN12H, 250 mm | | 30 |
+| 33 | 1 | Trapezspindel **T8×2**, 250 mm + Mutter + Kupplung | Z1, selbsthemmend | 12 |
+| 34 | 1 | Trapezspindel T8×2, 250 mm + Mutter + Kupplung | Z2 | 12 |
 | 35 | 1 | Drehteller ø 90 mm Alu/POM, Gummiauflage, Lager 6001-2RS + Welle 12 mm | | 15 |
 | 36 | 1 | GT2-Riemen 200 mm geschlossen + Pulley 20 Z / 60 Z | Teller | 8 |
 | 36a | 1 | GT2-Riemen + 2 Pulleys | Aufwickler | 6 |
 | 37 | 3 | Zentrierrollen POM ø 20 mm, Kugellager 625ZZ, Torsionsfeder | | 6 |
-| 38 | 1 | Gummiwalze ø 25 × 210 mm + Andruckrolle (Silikon) | Vorschub | 25 |
-| 39 | 1 | Andruckbürste / Schaumrolle 210 mm | Frontetikett | 10 |
+| 38 | 1 | Gummiwalze ø 25 × 160 mm + Andruckrolle (Silikon) | Vorschub | 25 |
+| 39 | 1 | Andruckbürste / Schaumrolle 160 mm | Frontetikett | 10 |
 | 40 | 1 | Rollenhalter Kern 76 mm mit Filzbremse | | 3D-Druck |
 | 41 | 1 | Aufwickler mit Rutschkupplung (Filz + Feder) | | 10 |
-| 41a | 2 | Bordscheiben / Bahnführung 200 mm | | 3D-Druck |
+| 41a | 2 | Bordscheiben / Bahnführung 150 mm | | 3D-Druck |
 | 42 | 1 | Tänzerarm mit Umlenkrolle | | 3D-Druck |
-| 43 | 1 | Spendekante Edelstahl 1 mm, 210 mm hoch, gekantet, schwenkbar ±8° | Neigung für konische Gläser | 20 |
+| 43 | 1 | Spendekante Edelstahl 1 mm, 150 mm hoch, gekantet, schwenkbar ±8° | Neigung für konische Gläser | 20 |
 | 44 | 1 | Faltarm mit Schaumrolle ø 30 mm | | 3D-Druck |
 | 45 | 1 | Selbstfärbender Datumstempel, klein (z. B. Trodat Printy 4810 / 4820) | Abdruckbreite ≤ 30 mm, passt in ø 39 mm | 20 |
 | 46 | 1 | Stempelhalter gefedert, 25 mm Weg, Druckfeder ca. 40 N (steifer als Stempelfeder) | | 3D-Druck |

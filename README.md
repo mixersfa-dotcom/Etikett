@@ -9,9 +9,9 @@ Status: **Konzept** – Schaltplan und Stückliste Rev B (extern geprüft), Mech
 
 | | |
 |---|---|
-| Glas | steht aufrecht auf einem Drehteller, ø 45–100 mm, Höhe bis 170 mm (90 g … 1000 g, DIB / Neutral / Deep) |
+| Glas | steht aufrecht auf einem Drehteller, ø 45–90 mm, Höhe bis 130 mm (90 g … 500 g, DIB / Neutral / Deep) |
 | Etikett | T-Form mit Gewährverschluss, eine Stanzung pro Glasgröße, **auf Rolle** (Papier matt, kein Thermopapier) |
-| Etikettenmaße | Länge in Laufrichtung 50–180 mm, Höhe inkl. Steg und Kreis 60–190 mm, Bahnbreite bis 200 mm, Deckelkreis ø 20–65 mm |
+| Etikettenmaße | Länge in Laufrichtung 50–180 mm, Höhe inkl. Steg und Kreis 60–140 mm, Bahnbreite bis 150 mm, Deckelkreis ø 20–65 mm |
 | Rolle | Kern 76 mm, Außendurchmesser bis 250 mm, außen gewickelt, Etikett quer (Frontteil in Laufrichtung, Steg seitlich) |
 | MHD | selbstfärbender Datumstempel, wird von oben in das Deckelfeld gedrückt; Datum stellt man am Stempel ein |
 | Start | Fußtaster oder automatisch, wenn ein Glas erkannt wird (im Menü wählbar) |
@@ -33,7 +33,7 @@ Erstes Referenzetikett (500 g, Schwarmgold-Stanzung): Frontteil 105,7 × 42,9 mm
 ```
 
 * **Drehteller und Zentrierung**: Das Glas steht mittig auf einem gummierten Drehteller. Drei Rollen fahren konzentrisch wie eine Irisblende zu und werden von einer Feder geschlossen, ein Servo öffnet sie. Dadurch liegt die Glasmitte immer auf der Drehachse, egal wie groß das Glas ist. Die Rollen sitzen unten, zwischen 3 und 13 mm Höhe, also unter dem Etikett.
-* **Etikettenkopf (Z1)**: Er trägt die Spendekante (mindestens 200 mm hoch, damit Steg und Kreis mit abgelöst werden), den Spaltsensor, die Vorschubwalze und die Andruckbürste. Die Höhe stellt ein Schrittmotor mit selbsthemmender Spindel T8×2 pro Glastyp ein. Zum Glas hin ist der Kopf federnd gelagert: Eine Führungsrolle läuft am Glas mit, sodass jeder Durchmesser ohne Verstellen passt. Ein Servo zieht den Kopf beim Einsetzen des Glases zurück.
+* **Etikettenkopf (Z1)**: Er trägt die Spendekante (150 mm hoch, damit Steg und Kreis mit abgelöst werden), den Spaltsensor, die Vorschubwalze und die Andruckbürste. Die Höhe stellt ein Schrittmotor mit selbsthemmender Spindel T8×2 pro Glastyp ein. Zum Glas hin ist der Kopf federnd gelagert: Eine Führungsrolle läuft am Glas mit, sodass jeder Durchmesser ohne Verstellen passt. Ein Servo zieht den Kopf beim Einsetzen des Glases zurück.
 * **Oberer Kopf (Z2)**: Er fährt per selbsthemmender Spindel T8×2 auf Deckelhöhe und trägt:
   * eine **Stegführung**: Eine weiche Fahne hält Steg und Kreis senkrecht, solange sie frei stehen.
   * eine **Faltbürste**: Ein Schwenkarm mit Schaumrolle legt den Steg über die Deckelkante und rollt den Kreis auf den Deckel.
