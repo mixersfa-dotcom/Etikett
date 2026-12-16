@@ -12,7 +12,8 @@ Die Preise sind grobe Richtwerte (Stand Dez. 2026, Einzelstück) und dienen nur 
 | 4 | 2 | Drucktaster 22 mm grün / rot, IP65 | Start / Stopp | 10 |
 | 4a | 1 | **Not-Halt-Pilztaster 30 mm, Einbau 16 mm, 1 Öffner zwangsöffnend (IEC 60947-5-5), verrastend** + gelbes Hinterlegschild | Hardware-Kette, hinten links neben dem Display | 15 |
 | 4c | 1 | Mikroschalter „Stempel unten“ (Omron SS-5) | | 2 |
-| 4d | 1 Paar | **Einweg-Lichtschranke M12, 10–30 V DC, PNP, Hellschaltung**, Sender + Empfänger, Reichweite ≥ 0,5 m, + 2× M12-Anschlusskabel 4-pol. | Absicherung der offenen Front (Ausführung noch offen, siehe Schaltplan 5a) | 45 |
+| 4d | 3 Paar | **Einweg-Lichtschranke M12, 10–30 V DC, PNP, Hellschaltung**, Sender + Empfänger, Reichweite ≥ 0,5 m, + 6× M12-Anschlusskabel 4-pol. | 3 Strahlen in L-Form vor und rechts vom Teller | 75 |
+| 4e | 1 | Umlenkspiegel 15 × 190 mm (Glasspiegel oder poliertes Edelstahlblech) im gedruckten 45°-Halter | Eckpfosten vorne rechts | 8 |
 | 5 | 1 | Fußtaster + GX12-Stecker/Buchse 2-pol. | | 12 |
 | 6 | 1 | Netzteil Mean Well GST120A24-R7B (24 V / 5 A, 4-pol. KYCON) | | 40 |
 | 7 | 1 | Einbaubuchse KYCON KPJX-4S | | 4 |
@@ -41,8 +42,8 @@ Die Preise sind grobe Richtwerte (Stand Dez. 2026, Einzelstück) und dienen nur 
 | U1 | TPS54560B-Q1 + 10 µH/7 A + SS54 |
 | U2 | LMR36520 (65 V) + 10 µH + Keramik |
 | U6 | Bremschopper: TLV3011, IRLR2905, 10 Ω/10 W Leistungswiderstand am Kühlblech |
-| U7 | **PC817 Optokoppler (Lichtschranke) + 4,7 kΩ 1206 + 1N4148** |
-| Q9 | DMP3098L + BSS138 (Sender-Test) |
+| U7a–c | **3× PC817 (Lichtschranke, Ausgänge in Reihe) + je 4,7 kΩ 1206 + 1N4148** |
+| Q9a–c | 3× DMP3098L + BSS138 (Sendertest einzeln) |
 | Q5/Q6 | BSS138 (Not-Halt-ODER, EN U1) |
 | Q7/Q8 | **AOD4184A (Aufwickelmotor) + 1 kΩ Gate, BSS138 (STOP_HW), SS14 Freilauf** |
 | U3 | AMS1117-3.3 |
@@ -96,7 +97,7 @@ Die Preise sind grobe Richtwerte (Stand Dez. 2026, Einzelstück) und dienen nur 
 | Zentrierung | 3× Zentrierarm, Steuerring mit Nase, Servohebel, Koppelstange, 3× Führungsrolle |
 | Bahn | Rollenteller, Kernadapter 76 mm, Tänzerarm, Aufwickelteller, Mitnehmer |
 | Bedienung | Bedienpult-Einsatz mit Displaykeil (8°), Elektronikgehäuse, Not-Halt-Einsatz + Gehäuse |
-| Sicherheit | 2× Pfosten Lichtschranke, Teilabdeckung: Rückwand, Wand links, Wand rechts, Zwischenwand, Seitenteil Kopf (hohe Wände für den 256-mm-Drucker zweiteilig) |
+| Sicherheit | 3× Pfosten Lichtschranke (Sender, Spiegel, Empfänger) mit Sensorhaltern, Teilabdeckung: Rückwand, Wand links, Wand rechts, Zwischenwand, Seitenteil Kopf (hohe Wände für den 256-mm-Drucker zweiteilig) |
 | Unterbau | 4 Ecksegmente 225 × 175 × 90 mm (Details folgen) |
 
-**Summe:** grob 860 € ohne 3D-Druck und Werkzeug.
+**Summe:** grob 900 € ohne 3D-Druck und Werkzeug.

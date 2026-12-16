@@ -84,19 +84,27 @@ Die Steuerplatine trägt ein **ESP32-S3-DevKitC-1 v1.1 (N16R8)** auf Buchsenleis
 * Freilaufdiode D7 SS14 auf der Platine. 100 nF werden **direkt an die Motorklemmen** gelötet, das Motorkabel ist verdrillt, damit AS5600 und Spaltsensor ungestört bleiben. Anschluss J_M5: JST-XH 2-pol.
 * Die Firmware schaltet ihn ein, solange etikettiert wird. Die Rutschkupplung gleicht die Drehzahl aus, eine Regelung ist nicht nötig.
 
-**Lichtschranke LS1:** Einweg-Lichtschranke M12, 10–30 V, PNP, Hellschaltung (Ausgang an, solange der Strahl ankommt). Sender und Empfänger stecken in den beiden Pfosten vor dem Teller, J_LS 4-pol. (24 V, GND, Ausgang).
+**Lichtschranke LS1–LS3 (Variante 2: drei Strahlen in L-Form):** drei Einweg-Lichtschranken M12, 10–30 V, PNP, Hellschaltung. Ihr Ausgang ist an, solange der Strahl ankommt.
 
-* Der Ausgang geht über 4,7 kΩ (**1206, 0,25 W**) auf den Optokoppler U7 (PC817). Antiparallel zur LED liegt eine 1N4148 (D8) als Verpolschutz. Der LED-Strom liegt bei etwa 4,9 mA, der Ausgangsstrom bei rund 2,4 mA gegenüber 0,33 mA Pull-up-Strom. Der Transistor zieht MCP GPA4 gegen GND, 10k Pull-up auf +3V3.
-* GPA4 ist **low, wenn der Strahl frei ist**. Wird der Strahl unterbrochen, fällt die Versorgung aus oder reißt ein Kabel, geht GPA4 auf high. Die Firmware wertet das jedes Mal wie „Hand im Arbeitsbereich“.
-* **Abschaltung auch in Hardware, nicht nur über die Software:** Am Optokoppler-Ausgang hängt zusätzlich ein Komparator- bzw. Transistorpfad, der ihn auf **STOP_HW** führt. STOP_HW ist die ODER-Verknüpfung aus Not-Halt und unterbrochener Lichtschranke und bewirkt:
-  * EN aller TMC2209 wird high (über Q5), alle Achsen stehen.
-  * Die **OE-Pins des 74AHCT125 für S2, S3 und S4** werden high. Kopf-Rückzug, Faltarm und Stegführung bekommen dann kein Signal mehr. Auf der Servoseite liegen 10k Pull-downs, damit die Leitungen ohne Signal low bleiben und die Servos stehen bleiben.
-  * **S1 (Zentrierung) wird nicht gesperrt** und behält seine Spannung. Die Zentrierung bleibt also offen, und die Feder kann nicht auf die Hand schließen.
-  * M5 aus (über Q8).
-* Die Servospannung U1 schaltet nur der Not-Halt ab, die Lichtschranke nicht. So bleibt die Zentrierung beim Eingriff offen.
-* Die Firmware liest GPA4 zusätzlich mit, zeigt „Hand im Arbeitsbereich“ an und verlangt nach dem Eingriff einen neuen Druck auf Start.
-* **Zyklischer Test:** Der Sender wird über den High-Side-Schalter Q9 (P-FET DMP3098L + BSS138) von MCP GPA5 versorgt. Vor jedem Zyklus schaltet die Firmware den Sender kurz ab und prüft, ob GPA4 auf high geht. Damit fallen ein klebender Optokoppler oder ein Kurzschluss auf.
-* **Abgedeckter Bereich, noch offen (Entscheidung):** Ein einzelner Strahl lässt sich von oben übergreifen, und die rechte Seite ist offen. Das sind die Varianten: ein **L-förmiger Strahl über Umlenkspiegel** (vorne und rechts), **mehrere Strahlen übereinander** oder ein **Typ-2-Lichtvorhang mit OSSD-Ausgang**. Der Lichtvorhang würde direkt in STOP_HW eingespeist.
+* Die Sender sitzen am Pfosten vorne links vor dem Teller.
+* Ein Umlenkspiegel am Pfosten vorne rechts lenkt die Strahlen um 90° zu den Empfängern am Pfosten hinten rechts. So sind Front und rechte Seite abgedeckt.
+* Die Strahlen liegen in **60, 140 und 220 mm** Höhe über der Platte. Der Strahlweg ist etwa 250 mm lang.
+* Anschluss je Paar über J_LS1…3, 4-polig.
+
+**Auswertung:**
+* Jeder Empfängerausgang geht über 4,7 kΩ (1206, 0,25 W) auf einen eigenen Optokoppler U7a–c (PC817). Antiparallel liegt jeweils eine 1N4148.
+* Die drei Optokoppler-Transistoren sind **in Reihe** geschaltet (UND). MCP GPA4 ist nur dann **low**, wenn alle drei Strahlen frei sind. 10k Pull-up auf +3V3.
+* Ist ein Strahl unterbrochen, reißt ein Kabel oder fällt die Versorgung aus, geht GPA4 auf high. Die Firmware wertet das als „Hand im Arbeitsbereich“.
+* Denselben Knoten wertet STOP_HW in Hardware aus (siehe unten).
+
+* **Abschaltung auch in Hardware:** Der Knoten führt zusätzlich auf **STOP_HW**. Das ist die ODER-Verknüpfung aus Not-Halt und unterbrochener Lichtschranke. STOP_HW bewirkt:
+  * Über Q5 geht EN aller TMC2209 auf high, alle Achsen stehen.
+  * Die **OE-Pins des 74AHCT125 für S2, S3 und S4** gehen auf high, die Servoseite hat 10k Pull-down. Kopf-Rückzug, Faltarm und Stegführung bekommen dann kein Signal mehr.
+  * **S1 (Zentrierung) wird nicht gesperrt.** Die Zentrierung bleibt offen, die Feder schließt nicht auf die Hand.
+  * Q8 schaltet den Aufwickelmotor M5 aus.
+* Die Servospannung U1 schaltet nur der Not-Halt ab, nicht die Lichtschranke.
+* Nach einem Eingriff zeigt die Firmware „Hand im Arbeitsbereich“ an. Weiter geht es erst mit einem neuen Druck auf Start.
+* **Zyklischer Test:** Jeder Sender hat einen eigenen High-Side-Schalter Q9a–c (DMP3098L + BSS138), geschaltet über MCP GPA5, GPA6 und GPB7. Vor jedem Glas schaltet die Firmware die Sender **einzeln** kurz ab und prüft jedes Mal, ob GPA4 auf high geht. So fällt ein klebender Optokoppler oder ein verstellter Spiegel bei jedem Strahl einzeln auf.
 
 ## 6 Bedienung und Display
 
@@ -149,8 +157,8 @@ Belegte Kanäle: LEDC 5 von 8 (4 Servos + Backlight), RMT 4 von 4 (STEP). Vorsch
 | GPA2 | Taste grün |
 | GPA3 | Aufwickelmotor M5 (Ausgang, Q7) |
 | GPA4 | Lichtschranke (Eingang, low = Strahl frei) |
-| GPA5 | Lichtschranke Sender ein (Test, Q9) |
-| GPA6 | Reserve |
+| GPA5 | Sender LS1 ein (Test, Q9a) |
+| GPA6 | Sender LS2 ein (Test, Q9b) |
 | GPA7 | Reserve, nur Ausgang |
 | GPB0 | Fußtaster |
 | GPB1 | Summer |
@@ -159,7 +167,7 @@ Belegte Kanäle: LEDC 5 von 8 (4 Servos + Backlight), RMT 4 von 4 (STEP). Vorsch
 | GPB4 | Drehgeber-Taster |
 | GPB5 | Not-Halt-Status |
 | GPB6 | Stempel unten |
-| GPB7 | Reserve, nur Ausgang |
+| GPB7 | Sender LS3 ein (Test, Q9c), Ausgang |
 
 ## 8 Sicherheit
 
@@ -171,7 +179,7 @@ Belegte Kanäle: LEDC 5 von 8 (4 Servos + Backlight), RMT 4 von 4 (STEP). Vorsch
 ## Änderungen Rev B → Rev C (Abgleich mit dem SolidCraft-Modell)
 
 - Aufwickelmotor M5 (24-V-Getriebemotor) mit MOSFET an MCP GPA3, statt Riemen vom Vorschubmotor
-- Einweg-Lichtschranke über Optokoppler an MCP GPA4, Hellschaltung, nicht in der Not-Halt-Kette
+- Lichtschranke Variante 2: drei Einweg-Strahlen (60/140/220 mm) in L-Form über Umlenkspiegel, Optokoppler in Reihe an MCP GPA4, Hellschaltung, Sender einzeln testbar
 - Abdeckungsschalter entfällt: Die Teilabdeckung ist fest und nur mit Werkzeug lösbar (unverlierbare Schrauben). Not-Halt-Pilz 30 mm, zwangsöffnend
 - Nach externer Prüfung: Lichtschranke und Not-Halt wirken über STOP_HW in Hardware auf TMC-EN, Servo-OE (S2–S4) und M5. Zyklischer Sendertest. Q7 als 40-V-FET mit 1 kΩ Gate-Widerstand, 4,7 kΩ in 1206, 1N4148 als Verpolschutz
 - Motoren M2, M3, M4 und M5 unter der Platte: längere Motorkabel zur Platine im Elektronikraum
