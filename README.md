@@ -3,7 +3,7 @@
 Halbautomatische Etikettiermaschine für Honiggläser, passend zum [Honigabfüller](https://github.com/mixersfa-dotcom/Honigabfueller).
 Sie bringt ein T-förmiges Etikett **mit Gewährverschluss** an: Frontetikett, Steg über den Deckel und runder Deckelteil. Anschließend stempelt sie das MHD mit einem handelsüblichen **automatischen Datumstempel** in das Feld auf dem Deckel.
 
-Status: **Konzept** – Schaltplan und Stückliste Rev B (extern geprüft), Mechanik und Firmware folgen.
+Status: **Konzept** – Mechanik als SolidCraft-Entwurf (Documents\Etikettiermaschine), Schaltplan und Stückliste Rev C (extern geprüft). Platine und Firmware folgen.
 
 ## Eckdaten
 
@@ -65,8 +65,8 @@ Neue Gläser sind mit „!“ markiert, bis sie eingelernt sind. Die Etikettenl�
 
 ## Plan
 
-1. ✅ **Stückliste und Schaltplan** Rev B, extern geprüft → `hardware/`
-2. Mechanikentwurf (CadQuery) mit Kollisionsprüfung, 3D-Druckteile, Edelstahl-Grundplatte
+1. ✅ **Stückliste und Schaltplan** Rev C, extern geprüft → `hardware/`
+2. ✅ Mechanikentwurf in SolidCraft mit Kollisionsprüfung (offen: Unterbau-Details, kleine Gläser)
 3. Firmware (ESP32-S3, PlatformIO, LVGL, FreeRTOS): Achsen, Ablauf, Glasmenü, OTA – mit gemeinsamen Teilen aus dem Abfüller
 4. Windows-App: um ein Gerät „Etikettierer“ erweitern (Update, Glasdaten sichern)
 5. Steuerplatine (KiCad, JLCPCB-Bestückung)

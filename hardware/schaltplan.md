@@ -1,6 +1,6 @@
-# Schaltplan Rev B – Etikettiermaschine
+# Schaltplan Rev C – Etikettiermaschine
 
-Rev B übernimmt die Ergebnisse der externen Prüfung von Rev A. Was sich geändert hat, steht im Änderungsprotokoll am Ende.
+Rev C zieht die Elektronik an die Mechanik aus SolidCraft nach. Rev B enthielt die Ergebnisse der externen Prüfung von Rev A. Beide Änderungsprotokolle stehen am Ende.
 
 Die Steuerplatine trägt ein **ESP32-S3-DevKitC-1 v1.1 (N16R8)** auf Buchsenleisten. Bei v1.1 sitzt die RGB-LED an GPIO38. Die vier TMC2209-Stepsticks stecken in Sockeln mit Kühlkörper, die vier Servos haben 3-Pol-Stiftleisten. Alles wird aus 24 V versorgt.
 
@@ -24,12 +24,16 @@ Die Steuerplatine trägt ein **ESP32-S3-DevKitC-1 v1.1 (N16R8)** auf Buchsenleis
 | R1/R2 | 24-V-Messung | 100k / 12k, 100 nF, BAT54S → GPIO4 | |
 | FAN1 | Lüfter Treiber | 40 mm, 24 V | dauernd an |
 
+**Strombedarf an 24 V (Spitze):** 4 Schrittmotoren etwa 2,5 A, Servos über U1 etwa 1,5 A (nacheinander), Aufwickelmotor 0,3 A (blockiert etwa 1 A), Logik etwa 0,3 A. Das 5-A-Netzteil reicht.
+
 ## 2 Not-Halt (Hardware)
 
-* Die Kette besteht aus einem **Pilztaster mit Öffner** und einem **Schalter an der Abdeckung (Öffner)** in Reihe, von +3V3 zum Knoten NH.
+* Die Kette besteht aus dem **Not-Halt-Pilztaster (30 mm, Einbau 16 mm)**. Er ist zwangsöffnend nach IEC 60947-5-5, verrastend und hat ein gelbes Hinterlegschild. Er sitzt hinten links neben dem Display und ist frei zugänglich. Die Kette läuft von +3V3 zum Knoten NH.
+* Einen Abdeckungsschalter gibt es nicht mehr. Die Teilabdeckung ist fest verschraubt und hat keine Tür. Die offene Front sichert die Lichtschranke (Kapitel 5a).
 * Öffnet die Kette, schaltet sie unabhängig vom ESP:
   * Über Q5 (BSS138, ODER-Verknüpfung mit GPIO47) geht **EN aller TMC2209 auf high**.
   * Über Q6 wird der **EN-Pin von U1 auf low** gezogen, damit sind die +6V0 der Servos aus.
+  * Über das gemeinsame Sperrsignal STOP_HW (Kapitel 5a) wird zusätzlich der **Aufwickelmotor M5** abgeschaltet.
 * Ein Kabelbruch wirkt wie ein ausgelöster Not-Halt. Der ESP liest den Zustand über MCP GPB5 nur mit.
 * Die rote 22-mm-Taste bleibt als normale Stopp-Taste in Software (GPIO18).
 * Z1 und Z2 haben **T8×2-Spindeln (selbsthemmend)**, damit sacken die Köpfe nicht ab, wenn die Motoren stromlos werden.
@@ -38,10 +42,10 @@ Die Steuerplatine trägt ein **ESP32-S3-DevKitC-1 v1.1 (N16R8)** auf Buchsenleis
 
 | Achse | Motor | Antrieb | Strom (RMS) | Adresse |
 |---|---|---|---|---|
-| M1 Vorschub | NEMA17 42×40 | Gummiwalze ø 25 mm; Aufwickler über GT2 + Rutschkupplung | 0,8 A | 0 |
-| M2 Drehteller | NEMA17 42×40 | GT2 20 → 60 Z | 0,8 A | 1 |
-| M3 Z1 Etikettenkopf | NEMA17 42×48 | **T8×2**, MGN12 | 0,9 A | 2 |
-| M4 Z2 oberer Kopf | NEMA17 42×48 | T8×2, MGN12 | 0,9 A | 3 |
+| M1 Vorschub | NEMA17 42×40 | Gummiwalze ø 25 mm, sitzt oben auf dem Etikettenkopf und fährt mit | 0,8 A | 0 |
+| M2 Drehteller | NEMA17 42×40 | GT2 20 → 60 Z, unter der Platte | 0,8 A | 1 |
+| M3 Z1 Etikettenkopf | NEMA17 42×48 | **T8×2**, MGN12, Motor unter der Platte | 0,9 A | 2 |
+| M4 Z2 oberer Kopf | NEMA17 42×48 | T8×2, MGN12, Motor unter der Platte | 0,9 A | 3 |
 
 * STEP und **DIR liegen direkt am ESP**, nicht mehr über I²C. EN ist gemeinsam über GPIO47 geführt, mit 10k Pull-up und der Not-Halt-ODER-Verknüpfung.
 * Der Eindraht-UART läuft über GPIO42 mit 1k. Am Stepstick die PDN-Brücke für UART prüfen. In der Firmware `pdn_disable` und `mstep_reg_select` setzen.
@@ -71,9 +75,32 @@ Die Steuerplatine trägt ein **ESP32-S3-DevKitC-1 v1.1 (N16R8)** auf Buchsenleis
 | Stempel unten | Mikroschalter am Stempelhalter | MCP GPB6 |
 | Fußtaster | GX12, 1k, 10k Pull-up, 100 nF, PESD5V0S1BL | MCP GPB0 |
 
+## 5a Aufwickelmotor und Lichtschranke (neu in Rev C)
+
+**Aufwickelmotor M5:** 24-V-Getriebemotor JGB37-520 (etwa 10 U/min) unter der Platte. Er ersetzt den Riemen vom Vorschubmotor, weil M1 mit dem Kopf mitfährt.
+
+* Low-Side-Schalter Q7: **AOD4184A (40 V, Logic-Level, DPAK)**. Der AO3400A hätte mit 30 V zu wenig Abstand zur TVS-Klemmspannung. Das Gate hängt über **1 kΩ** an MCP GPA3, mit 100k Pull-down, damit der Motor beim Booten aus ist.
+* Q8 (BSS138) zieht das Gate bei STOP_HW nach GND. Not-Halt und Lichtschranke schalten M5 so in Hardware ab.
+* Freilaufdiode D7 SS14 auf der Platine. 100 nF werden **direkt an die Motorklemmen** gelötet, das Motorkabel ist verdrillt, damit AS5600 und Spaltsensor ungestört bleiben. Anschluss J_M5: JST-XH 2-pol.
+* Die Firmware schaltet ihn ein, solange etikettiert wird. Die Rutschkupplung gleicht die Drehzahl aus, eine Regelung ist nicht nötig.
+
+**Lichtschranke LS1:** Einweg-Lichtschranke M12, 10–30 V, PNP, Hellschaltung (Ausgang an, solange der Strahl ankommt). Sender und Empfänger stecken in den beiden Pfosten vor dem Teller, J_LS 4-pol. (24 V, GND, Ausgang).
+
+* Der Ausgang geht über 4,7 kΩ (**1206, 0,25 W**) auf den Optokoppler U7 (PC817). Antiparallel zur LED liegt eine 1N4148 (D8) als Verpolschutz. Der LED-Strom liegt bei etwa 4,9 mA, der Ausgangsstrom bei rund 2,4 mA gegenüber 0,33 mA Pull-up-Strom. Der Transistor zieht MCP GPA4 gegen GND, 10k Pull-up auf +3V3.
+* GPA4 ist **low, wenn der Strahl frei ist**. Wird der Strahl unterbrochen, fällt die Versorgung aus oder reißt ein Kabel, geht GPA4 auf high. Die Firmware wertet das jedes Mal wie „Hand im Arbeitsbereich“.
+* **Abschaltung auch in Hardware, nicht nur über die Software:** Am Optokoppler-Ausgang hängt zusätzlich ein Komparator- bzw. Transistorpfad, der ihn auf **STOP_HW** führt. STOP_HW ist die ODER-Verknüpfung aus Not-Halt und unterbrochener Lichtschranke und bewirkt:
+  * EN aller TMC2209 wird high (über Q5), alle Achsen stehen.
+  * Die **OE-Pins des 74AHCT125 für S2, S3 und S4** werden high. Kopf-Rückzug, Faltarm und Stegführung bekommen dann kein Signal mehr. Auf der Servoseite liegen 10k Pull-downs, damit die Leitungen ohne Signal low bleiben und die Servos stehen bleiben.
+  * **S1 (Zentrierung) wird nicht gesperrt** und behält seine Spannung. Die Zentrierung bleibt also offen, und die Feder kann nicht auf die Hand schließen.
+  * M5 aus (über Q8).
+* Die Servospannung U1 schaltet nur der Not-Halt ab, die Lichtschranke nicht. So bleibt die Zentrierung beim Eingriff offen.
+* Die Firmware liest GPA4 zusätzlich mit, zeigt „Hand im Arbeitsbereich“ an und verlangt nach dem Eingriff einen neuen Druck auf Start.
+* **Zyklischer Test:** Der Sender wird über den High-Side-Schalter Q9 (P-FET DMP3098L + BSS138) von MCP GPA5 versorgt. Vor jedem Zyklus schaltet die Firmware den Sender kurz ab und prüft, ob GPA4 auf high geht. Damit fallen ein klebender Optokoppler oder ein Kurzschluss auf.
+* **Abgedeckter Bereich, noch offen (Entscheidung):** Ein einzelner Strahl lässt sich von oben übergreifen, und die rechte Seite ist offen. Das sind die Varianten: ein **L-förmiger Strahl über Umlenkspiegel** (vorne und rechts), **mehrere Strahlen übereinander** oder ein **Typ-2-Lichtvorhang mit OSSD-Ausgang**. Der Lichtvorhang würde direkt in STOP_HW eingespeist.
+
 ## 6 Bedienung und Display
 
-Bedienung und Display sind dieselben wie beim Abfüller: Waveshare 3,5″ Capacitive (ST7796S + FT6336U), Drehgeber, grüne und rote Taste, Not-Halt-Pilz.
+Bedienung und Display entsprechen dem Abfüller: Waveshare 3,5″ Capacitive (ST7796S + FT6336U), Drehgeber, grüne und rote Taste. Alles sitzt in einem gedruckten Pult, das in die Edelstahlplatte eingelassen ist. Das Display ist um 8° nach vorn geneigt. Die Platine sitzt im gedruckten Elektronikraum direkt darunter, so bleiben die Displaykabel kurz. Der Not-Halt-Pilz (30 mm) hat einen eigenen Einsatz hinten links.
 
 ## 7 GPIO-Belegung ESP32-S3-DevKitC-1 v1.1
 
@@ -120,7 +147,10 @@ Belegte Kanäle: LEDC 5 von 8 (4 Servos + Backlight), RMT 4 von 4 (STEP). Vorsch
 | GPA0 | LCD-RESET + Touch-RESET |
 | GPA1 | Touch INT (Eingang, wird abgefragt) |
 | GPA2 | Taste grün |
-| GPA3 bis GPA6 | Reserve |
+| GPA3 | Aufwickelmotor M5 (Ausgang, Q7) |
+| GPA4 | Lichtschranke (Eingang, low = Strahl frei) |
+| GPA5 | Lichtschranke Sender ein (Test, Q9) |
+| GPA6 | Reserve |
 | GPA7 | Reserve, nur Ausgang |
 | GPB0 | Fußtaster |
 | GPB1 | Summer |
@@ -133,9 +163,19 @@ Belegte Kanäle: LEDC 5 von 8 (4 Servos + Backlight), RMT 4 von 4 (STEP). Vorsch
 
 ## 8 Sicherheit
 
-* Die Not-Halt-Kette und der Schalter an der Abdeckung arbeiten in Hardware (Kapitel 2). Auf Software verlassen sich nur die Stopp-Taste und die Endlagen.
-* Quetschstellen an Zentrierung, Z2 und Faltarm liegen hinter der Polycarbonat-Abdeckung. Wird sie geöffnet, gilt das als Not-Halt.
+* Die Not-Halt-Kette arbeitet in Hardware (Kapitel 2).
+* Säulen, Spindeln, Etikettenkopf und oberer Kopf liegen hinter einer festen Teilabdeckung aus Druckteilen mit Polycarbonat-Dach. Vorn und rechts vom Teller ist sie offen, damit man die Gläser einsetzen kann.
+* Diese Öffnung sichert die Lichtschranke (Kapitel 5a). Dazu kommen begrenzte Kräfte: Z2 fährt langsam und mit wenig Strom auf den Deckel, die Zentrierfeder hält nur leicht, und der Faltarm hat eine Schaumrolle.
 * Beim Booten sind die Treiber über den EN-Pull-up aus. Die Servos bekommen PWM erst nach der Initialisierung.
+
+## Änderungen Rev B → Rev C (Abgleich mit dem SolidCraft-Modell)
+
+- Aufwickelmotor M5 (24-V-Getriebemotor) mit MOSFET an MCP GPA3, statt Riemen vom Vorschubmotor
+- Einweg-Lichtschranke über Optokoppler an MCP GPA4, Hellschaltung, nicht in der Not-Halt-Kette
+- Abdeckungsschalter entfällt: Die Teilabdeckung ist fest und nur mit Werkzeug lösbar (unverlierbare Schrauben). Not-Halt-Pilz 30 mm, zwangsöffnend
+- Nach externer Prüfung: Lichtschranke und Not-Halt wirken über STOP_HW in Hardware auf TMC-EN, Servo-OE (S2–S4) und M5. Zyklischer Sendertest. Q7 als 40-V-FET mit 1 kΩ Gate-Widerstand, 4,7 kΩ in 1206, 1N4148 als Verpolschutz
+- Motoren M2, M3, M4 und M5 unter der Platte: längere Motorkabel zur Platine im Elektronikraum
+- Bedienpult mit Platine direkt darunter
 
 ## Änderungen Rev A → Rev B (externe Prüfung)
 
