@@ -1,3 +1,5 @@
+**Deutsch** | [English](stueckliste.en.md)
+
 # Stückliste Rev C – Etikettiermaschine
 
 Die Preise sind grobe Richtwerte (Stand Dez. 2026, Einzelstück) und dienen nur zur Planung. Rev C passt die Stückliste an das SolidCraft-Modell an (`Documents\Etikettiermaschine\Etikettiermaschine.sc`).

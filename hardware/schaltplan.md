@@ -1,3 +1,5 @@
+**Deutsch** | [English](schaltplan.en.md)
+
 # Schaltplan Rev C – Etikettiermaschine
 
 Rev C zieht die Elektronik an die Mechanik aus SolidCraft nach. Rev B enthielt die Ergebnisse der externen Prüfung von Rev A. Beide Änderungsprotokolle stehen am Ende.

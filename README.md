@@ -1,3 +1,5 @@
+**Deutsch** | [English](README.en.md)
+
 # Etikettiermaschine (Etikett)
 
 Halbautomatische Etikettiermaschine für Honiggläser, passend zum [Honigabfüller](https://github.com/mixersfa-dotcom/Honigabfueller).

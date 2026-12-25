@@ -1,3 +1,5 @@
+**Deutsch** | [English](README.en.md)
+
 # Mechanik – Etikettiermaschine
 
 Entwurf in **SolidCraft**. Die Arbeitskopie liegt auf dem Laptop unter `Documents\Etikettiermaschine`.
